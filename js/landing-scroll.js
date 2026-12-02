@@ -858,8 +858,10 @@ inputMia?.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') handleUserManualSend('mia');
 });
 
-// Start cinematic loop on page load
-runAct1_Handshake();
+// Start cinematic loop only if interactive stage exists
+if (document.getElementById('stageViewport')) {
+  runAct1_Handshake();
+}
 
 // Cinema Controls
 document.getElementById('cinemaReplayBtn')?.addEventListener('click', () => {
@@ -1020,7 +1022,9 @@ function startStageAutoPlay() {
   stageProgressStartTime = Date.now();
   stageAutoPlayTimer = setInterval(updateStageProgress, 60);
 }
-startStageAutoPlay();
+if (document.getElementById('stageViewport')) {
+  startStageAutoPlay();
+}
 
 // ─── 9. 1:1 PHOTO STATUS EDITOR FILTERS ───
 const filterItems = document.querySelectorAll('.filter-circle-item');
@@ -1131,22 +1135,22 @@ termInput?.addEventListener('keydown', (e) => {
   }
 });
 
-// ─── 11. SCROLL REVEALS & NUMBERS ───
+// ─── 11. PROGRESSIVE SCROLL FADE-IN REVEALS ───
 document.querySelectorAll('[data-reveal]').forEach((el) => {
   if (el.closest('.hero-content') || el.id === 'prelaunchCountdownCard') return;
   const delay = parseFloat(el.dataset.delay) || 0;
   gsap.fromTo(el,
-    { opacity: 0, y: 35 },
+    { opacity: 0, y: 42 },
     {
       opacity: 1,
       y: 0,
-      duration: 0.8,
+      duration: 0.78,
       delay,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse',
+        start: 'top 90%',
+        toggleActions: 'play none none none',
       }
     }
   );
