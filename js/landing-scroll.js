@@ -316,57 +316,23 @@ function animateCanvas() {
 }
 animateCanvas();
 
-// ─── 3. PIN HERO + SCROLL REVEALS ───
+// ─── 3. HERO CANVAS SIZING & PERMANENT HERO VISIBILITY ───
 const heroSection = document.getElementById('hero');
+if (heroSection && canvas) {
+  const syncHeroCanvas = () => {
+    canvas.width = heroSection.clientWidth || window.innerWidth;
+    canvas.height = heroSection.clientHeight || window.innerHeight;
+  };
+  syncHeroCanvas();
+  window.addEventListener('resize', syncHeroCanvas);
+}
 
-ScrollTrigger.create({
-  trigger: heroSection,
-  start: 'top top',
-  end: 'bottom bottom',
-  pin: '#hero-canvas',
-  pinSpacing: false,
-  scrub: true,
-  onUpdate: (self) => {
-    heroProgress.value = self.progress;
-  },
+// Explicitly keep hero content and countdown card permanently visible (never pinned or hidden by ScrollTrigger)
+gsap.set('.hero-content, .hero-eyebrow-badge, .hero-title-line, .hero-sub, #prelaunchCountdownCard, .hero-actions, .hero-terminal-pill, .hero-scroll-hint', {
+  opacity: 1,
+  visibility: 'visible',
+  clearProps: 'transform'
 });
-
-ScrollTrigger.create({
-  trigger: heroSection,
-  start: 'top top',
-  end: '+=100%',
-  pin: '.hero-content',
-  pinSpacing: false,
-});
-
-gsap.to('.hero-content', {
-  opacity: 0,
-  y: -80,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: heroSection,
-    start: '30% top',
-    end: '60% top',
-    scrub: true,
-  },
-});
-
-// Staggered text reveals
-const heroTl = gsap.timeline({ delay: 0.2 });
-heroTl
-  .to('.hero-eyebrow-badge', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
-  .to('.hero-title-line', { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, '-=0.4')
-  .to('.hero-sub', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
-  .to('.hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.3')
-  .to('.hero-terminal-pill', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.2')
-  .to('.hero-scroll-hint', { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.2');
-
-gsap.set('.hero-eyebrow-badge', { opacity: 0, y: 20 });
-gsap.set('.hero-title-line', { opacity: 0, y: 30 });
-gsap.set('.hero-sub', { opacity: 0, y: 20 });
-gsap.set('.hero-actions', { opacity: 0, y: 20 });
-gsap.set('.hero-terminal-pill', { opacity: 0, y: 25 });
-gsap.set('.hero-scroll-hint', { opacity: 0 });
 
 // ─── 4. HERO TERMINAL TYPEWRITER ANIMATION ───
 const termLines = [

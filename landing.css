@@ -420,13 +420,15 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   2. HERO SECTION (pinned canvas)
+   2. HERO SECTION (Rock-solid always-visible hero & countdown)
    ═══════════════════════════════════════════════════════════════════════ */
 .hero-section {
   position: relative;
   width: 100%;
-  height: 400vh; /* scroll runway for pin */
-  overflow: visible;
+  min-height: 100vh;
+  height: auto;
+  padding: 96px 0 48px;
+  overflow: hidden;
 }
 
 #hero-canvas {
@@ -434,9 +436,9 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   z-index: 0;
+  pointer-events: none;
 }
 
 /* Floating parallax orbs */
@@ -474,20 +476,20 @@ body {
 }
 
 .hero-content {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  min-height: calc(100vh - 144px);
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   z-index: 10;
-  padding: 0 24px;
-  pointer-events: none;
+  padding: 12px 24px 32px;
+  pointer-events: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .hero-eyebrow {
@@ -498,7 +500,7 @@ body {
   color: var(--accent);
   text-transform: uppercase;
   margin-bottom: 20px;
-  opacity: 0;
+  opacity: 1;
 }
 
 .hero-title {
@@ -512,7 +514,7 @@ body {
 
 .hero-title-line {
   display: block;
-  opacity: 0;
+  opacity: 1;
   color: var(--text-white);
 }
 
@@ -522,17 +524,17 @@ body {
   font-weight: 400;
   max-width: 560px;
   line-height: 1.5;
-  opacity: 0;
+  opacity: 1;
 }
 
 .hero-scroll-hint {
-  position: absolute;
-  bottom: 40px;
+  position: relative;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  opacity: 0;
+  opacity: 1;
 }
 
 .hero-scroll-hint span {
