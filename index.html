@@ -152,8 +152,7 @@
             <span class="theme-toggle-thumb"></span>
           </div>
         </button>
-        <a href="https://nexchat-drab.vercel.app/terminal.html" target="_blank" rel="noopener noreferrer" class="nav-terminal-cta" style="color: #00FF88; font-family: monospace; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; text-decoration: none; border: 1px solid rgba(0,255,136,0.3); padding: 8px 14px; border-radius: 9999px; background: rgba(0,255,136,0.08); transition: all 0.2s;"><i class="fa-solid fa-terminal"></i> Hacker Terminal</a>
-        <a href="https://nexchat-drab.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="nav-cta">Launch NEXCHAT <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#prelaunchCountdownCard" id="navLaunchCta" class="nav-cta">Early Access <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
   </nav>
@@ -231,37 +230,25 @@
           </form>
           <div id="earlyRegFeedback" class="early-reg-feedback" style="display: none;"></div>
           <div class="early-reg-alt-row">
-            <span>Want to create your full NEXCHAT account immediately?</span>
-            <a href="https://nexchat-drab.vercel.app/register.html?early=1" target="_blank" rel="noopener noreferrer" class="early-reg-signup-link">Open Full Early Signup <i class="fa-solid fa-arrow-right"></i></a>
+            <span>Global launch opens automatically when the December 25 countdown hits zero.</span>
           </div>
         </div>
 
-        <!-- Auto-Revealed Live Web Portal Banner (visible immediately when countdown hits zero) -->
-        <div id="nexLiveLaunchBanner" class="nex-live-launch-banner" style="display: none;">
-          <div class="nex-live-banner-badge"><i class="fa-solid fa-tower-broadcast"></i> NEXCHAT WEB LIVE WORLDWIDE</div>
-          <h3>Countdown Reached Zero &mdash; Full Platform Unlocked</h3>
-          <p>Welcome to the official December 25 Global Launch of NEXCHAT. Launch the live web app immediately or explore the full architecture of every engine below.</p>
-          <div class="nex-live-banner-actions">
-            <a href="https://nexchat-drab.vercel.app/chat.html" target="_blank" rel="noopener noreferrer" class="hero-btn primary"><i class="fa-solid fa-comments"></i> Enter Live NEXCHAT Web</a>
-            <a href="https://nexchat-drab.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="hero-btn secondary"><i class="fa-solid fa-right-to-bracket"></i> Sign In / Create Account</a>
-          </div>
-        </div>
+        <!-- Auto-Revealed Live Web Portal Banner (visible ONLY when countdown hits zero) -->
+        <div id="nexLiveLaunchBanner" class="nex-live-launch-banner" style="display: none;"></div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 12px; flex-wrap: wrap; gap: 6px;">
           <span style="display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-server" style="color: #00ff88;"></i> 12 ImageKit Vaults: <strong>ONLINE</strong></span>
           <span style="display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-shield-halved" style="color: #00d4ff;"></i> WebCrypto Enclave: <strong>ARMED</strong></span>
-          <button type="button" id="previewZeroRevealBtn" class="preview-zero-toggle-btn" title="Preview what users see automatically when the Dec 25 countdown hits 00:00:00">
-            <i class="fa-solid fa-eye"></i> Preview Live Reveal
-          </button>
         </div>
       </div>
 
       <div class="hero-actions" data-reveal>
-        <a href="https://nexchat-drab.vercel.app/register.html?early=1" target="_blank" rel="noopener noreferrer" class="hero-btn primary" id="heroPrimaryActionBtn">
+        <a href="#prelaunchCountdownCard" class="hero-btn primary" id="heroPrimaryActionBtn">
           <span><i class="fa-solid fa-user-check"></i> Early Registration</span>
         </a>
-        <a href="#enginesArchitectureDeepDive" class="hero-btn secondary">
-          <span><i class="fa-solid fa-microchip"></i> Explore Engines Blueprint</span>
+        <a href="#stage" class="hero-btn secondary">
+          <span><i class="fa-solid fa-play"></i> Experience Live Showcase</span>
         </a>
       </div>
 
@@ -883,7 +870,7 @@
       </div>
       <div class="templates-bar-actions">
         <span class="engine-fps-badge"><i class="fa-solid fa-microchip"></i> 60 FPS WEBGL</span>
-        <a href="https://nexchat-drab.vercel.app/cart.html" target="_blank" rel="noopener noreferrer" class="store-quick-link"><i class="fa-solid fa-shop"></i> Open Store</a>
+        <a href="#prelaunchCountdownCard" class="store-quick-link"><i class="fa-solid fa-clock"></i> Early Access</a>
       </div>
     </div>
 
@@ -1088,8 +1075,8 @@
         </div>
       </div>
       <div class="store-banner-action">
-        <a href="https://nexchat-drab.vercel.app/cart.html" target="_blank" rel="noopener noreferrer" class="store-banner-btn">
-          <span>Go to Token Store</span>
+        <a href="#prelaunchCountdownCard" class="store-banner-btn">
+          <span>Reserve Early Access</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
@@ -1217,25 +1204,13 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 6B — IN-DEPTH ARCHITECTURE & ENGINES REVEAL (UNLOCKS AT ZERO)
+       SECTION 6B — IN-DEPTH ARCHITECTURE & ENGINES REVEAL (UNLOCKS AT ZERO ONLY)
        ═══════════════════════════════════════════════════════════════ -->
-  <section id="enginesArchitectureDeepDive" class="engines-deepdive-section">
+  <section id="enginesArchitectureDeepDive" class="engines-deepdive-section" style="display: none;">
     <div class="section-header" data-reveal>
-      <p class="section-eyebrow" id="enginesSectionEyebrow">Dec 25 Global Launch Blueprint</p>
+      <p class="section-eyebrow" id="enginesSectionEyebrow">Live Platform Architecture Unlocked</p>
       <h2 class="section-title">How Every <span class="gradient-text">NEXCHAT Engine</span> Works</h2>
-      <p class="section-subtitle" id="enginesSectionSubtitle">Full in-depth architecture across all 8 core systems unlocks automatically when the December 25 countdown hits zero.</p>
-    </div>
-
-    <!-- Pre-Launch Sealed Overlay Banner (hidden automatically when countdown reaches zero) -->
-    <div id="enginesPrelaunchGate" class="engines-prelaunch-gate">
-      <div class="engines-gate-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-      <div class="engines-gate-copy">
-        <h3>Full In-Depth Engine Specifications Locked Until Dec 25, 00:00:00 UTC</h3>
-        <p>Register early above to reserve your founding handle, or click preview to inspect the complete zero-second live reveal and full breakdown of how every NEXCHAT engine operates.</p>
-      </div>
-      <button type="button" id="gatePreviewBtn" class="hero-btn secondary">
-        <span><i class="fa-solid fa-unlock"></i> Preview Full Live Reveal</span>
-      </button>
+      <p class="section-subtitle" id="enginesSectionSubtitle">Every NEXCHAT core system and engine powering the live web platform is now revealed in full detail below.</p>
     </div>
 
     <!-- Live Website Preview Frame & Deep-Dive Engine Breakdown (auto-revealed at zero) -->
@@ -1398,16 +1373,16 @@
   <section id="cta" class="cta-section">
     <div class="cta-glow"></div>
     <div class="cta-content" data-reveal>
-      <div class="cta-badge"><i class="fa-solid fa-rocket"></i> READY FOR LAUNCH</div>
+      <div class="cta-badge" id="ctaLaunchBadge"><i class="fa-solid fa-clock"></i> LAUNCHING DEC 25, 2026</div>
       <h2 class="cta-title">Join the Future of <span class="gradient-text">Communication.</span></h2>
-      <p class="cta-sub">Free. End-to-end encrypted. Authentic vector wallpapers with hacker-grade power. Experience NEXCHAT right now.</p>
-      <div class="cta-buttons">
-        <a href="https://nexchat-drab.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="cta-btn primary">
-          <span>Launch NEXCHAT</span>
+      <p class="cta-sub">Free. End-to-end encrypted. Authentic vector wallpapers with hacker-grade power. Reserve early access before the December 25 countdown hits zero.</p>
+      <div class="cta-buttons" id="ctaButtonsWrap">
+        <a href="#prelaunchCountdownCard" id="ctaPrimaryBtn" class="cta-btn primary">
+          <span>Reserve Early Access</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
-        <a href="https://nexchat-drab.vercel.app/link-device.html" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
-          <span><i class="fa-solid fa-qrcode"></i> Pair Linked Device</span>
+        <a href="#stage" class="cta-btn secondary">
+          <span><i class="fa-solid fa-play"></i> View Showcase</span>
         </a>
       </div>
     </div>
@@ -1428,8 +1403,7 @@
   <script>
     (function initGlobalLaunchCountdown() {
       const targetTimestamp = new Date('2026-12-25T00:00:00Z').getTime();
-      const params = new URLSearchParams(window.location.search);
-      let previewZero = params.get('launched') === '1' || params.get('launch_preview') === '1';
+      let revealedLive = false;
 
       const applyLaunchState = (isLive) => {
         document.body.classList.toggle('nex-global-launched', isLive);
@@ -1437,12 +1411,12 @@
         const clockEl = document.getElementById('heroLaunchClockNote');
         const earlyRegEl = document.getElementById('globalLaunchEarlyReg');
         const liveBannerEl = document.getElementById('nexLiveLaunchBanner');
-        const gateEl = document.getElementById('enginesPrelaunchGate');
+        const deepDiveEl = document.getElementById('enginesArchitectureDeepDive');
         const unlockedEl = document.getElementById('enginesUnlockedContent');
-        const eyebrowEl = document.getElementById('enginesSectionEyebrow');
-        const subtitleEl = document.getElementById('enginesSectionSubtitle');
         const heroPrimaryBtn = document.getElementById('heroPrimaryActionBtn');
-        const previewBtn = document.getElementById('previewZeroRevealBtn');
+        const navLaunchCta = document.getElementById('navLaunchCta');
+        const ctaBadge = document.getElementById('ctaLaunchBadge');
+        const ctaPrimaryBtn = document.getElementById('ctaPrimaryBtn');
 
         if (badgeEl) {
           badgeEl.innerHTML = isLive
@@ -1453,42 +1427,48 @@
           clockEl.textContent = isLive ? 'LAUNCH SEQUENCE COMPLETE' : '00:00:00 UTC (CHRISTMAS RELEASE)';
         }
         if (earlyRegEl) earlyRegEl.style.display = isLive ? 'none' : 'block';
-        if (liveBannerEl) liveBannerEl.style.display = isLive ? 'block' : 'none';
-        if (gateEl) gateEl.style.display = isLive ? 'none' : 'flex';
-        if (unlockedEl) unlockedEl.classList.toggle('is-revealed', isLive);
-        if (eyebrowEl) eyebrowEl.textContent = isLive ? 'Live Platform Architecture Unlocked' : 'Dec 25 Global Launch Blueprint';
-        if (subtitleEl) {
-          subtitleEl.textContent = isLive
-            ? 'Every NEXCHAT core system and engine powering the live web platform is now revealed in full detail below.'
-            : 'Full in-depth architecture across all 8 core systems unlocks automatically when the December 25 countdown hits zero.';
-        }
-        if (heroPrimaryBtn) {
-          heroPrimaryBtn.href = isLive ? 'https://nexchat-drab.vercel.app/chat.html' : 'https://nexchat-drab.vercel.app/register.html?early=1';
-          heroPrimaryBtn.innerHTML = isLive
-            ? '<span><i class="fa-solid fa-comments"></i> Enter Live NEXCHAT</span>'
-            : '<span><i class="fa-solid fa-user-check"></i> Early Registration</span>';
-        }
-        if (previewBtn) {
-          previewBtn.innerHTML = previewZero
-            ? '<i class="fa-solid fa-clock"></i> Back to Live Countdown'
-            : '<i class="fa-solid fa-eye"></i> Preview Live Reveal';
+
+        if (isLive && !revealedLive) {
+          revealedLive = true;
+          if (liveBannerEl) {
+            liveBannerEl.innerHTML = `
+              <div class="nex-live-banner-badge"><i class="fa-solid fa-tower-broadcast"></i> NEXCHAT WEB LIVE WORLDWIDE</div>
+              <h3>Countdown Reached Zero &mdash; Full Platform Unlocked</h3>
+              <p>Welcome to the official December 25 Global Launch of NEXCHAT. Launch the live web app immediately or explore the full architecture of every engine below.</p>
+              <div class="nex-live-banner-actions">
+                <a href="https://nexchat-drab.vercel.app/chat.html" target="_blank" rel="noopener noreferrer" class="hero-btn primary"><i class="fa-solid fa-comments"></i> Enter Live NEXCHAT Web</a>
+                <a href="https://nexchat-drab.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="hero-btn secondary"><i class="fa-solid fa-right-to-bracket"></i> Sign In / Create Account</a>
+              </div>
+            `;
+            liveBannerEl.style.display = 'block';
+          }
+          if (deepDiveEl) deepDiveEl.style.display = 'block';
+          if (unlockedEl) unlockedEl.classList.add('is-revealed');
+          if (navLaunchCta) {
+            navLaunchCta.href = 'https://nexchat-drab.vercel.app/index.html';
+            navLaunchCta.target = '_blank';
+            navLaunchCta.rel = 'noopener noreferrer';
+            navLaunchCta.innerHTML = 'Launch NEXCHAT <i class="fa-solid fa-arrow-right"></i>';
+          }
+          if (heroPrimaryBtn) {
+            heroPrimaryBtn.href = 'https://nexchat-drab.vercel.app/chat.html';
+            heroPrimaryBtn.target = '_blank';
+            heroPrimaryBtn.rel = 'noopener noreferrer';
+            heroPrimaryBtn.innerHTML = '<span><i class="fa-solid fa-comments"></i> Launch NEXCHAT Web</span>';
+          }
+          if (ctaBadge) ctaBadge.innerHTML = '<i class="fa-solid fa-rocket"></i> NEXCHAT WEB LIVE NOW';
+          if (ctaPrimaryBtn) {
+            ctaPrimaryBtn.href = 'https://nexchat-drab.vercel.app/index.html';
+            ctaPrimaryBtn.target = '_blank';
+            ctaPrimaryBtn.rel = 'noopener noreferrer';
+            ctaPrimaryBtn.innerHTML = '<span>Launch NEXCHAT</span><i class="fa-solid fa-arrow-right"></i>';
+          }
         }
       };
-
-      const togglePreview = () => {
-        previewZero = !previewZero;
-        updateCountdown();
-        if (previewZero) {
-          document.getElementById('enginesArchitectureDeepDive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      };
-
-      document.getElementById('previewZeroRevealBtn')?.addEventListener('click', togglePreview);
-      document.getElementById('gatePreviewBtn')?.addEventListener('click', togglePreview);
 
       function updateCountdown() {
         const now = Date.now();
-        const diff = previewZero ? 0 : Math.max(0, targetTimestamp - now);
+        const diff = Math.max(0, targetTimestamp - now);
         const isLive = diff <= 0;
 
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
