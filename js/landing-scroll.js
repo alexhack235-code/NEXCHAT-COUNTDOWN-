@@ -1167,6 +1167,7 @@ termInput?.addEventListener('keydown', (e) => {
 
 // ─── 11. SCROLL REVEALS & NUMBERS ───
 document.querySelectorAll('[data-reveal]').forEach((el) => {
+  if (el.closest('.hero-content') || el.id === 'prelaunchCountdownCard') return;
   const delay = parseFloat(el.dataset.delay) || 0;
   gsap.fromTo(el,
     { opacity: 0, y: 35 },

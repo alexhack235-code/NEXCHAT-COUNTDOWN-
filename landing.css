@@ -4727,6 +4727,13 @@ body.matrix-overdrive-active .hero-title-line.gradient-text {
 }
 
 /* ─── DEC 25 GLOBAL LAUNCH COUNTDOWN, EARLY REGISTRATION & ENGINES REVEAL ─── */
+.prelaunch-countdown-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+
 .early-reg-panel {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 12px;
